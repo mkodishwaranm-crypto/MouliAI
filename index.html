@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mouli AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #10152b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #20294b;
+  padding: 20px;
+  text-align: center;
+  font-size: 26px;
+  color: #a99aff;
+  font-weight: bold;
+}
+
+.chat {
+  padding: 20px;
+  height: 70vh;
+  overflow-y: auto;
+}
+
+.message {
+  background: #29365c;
+  padding: 14px;
+  border-radius: 15px;
+  margin: 12px 0;
+  max-width: 85%;
+  line-height: 1.5;
+}
+
+.user {
+  background: #6554db;
+  margin-left: auto;
+}
+
+.input-area {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  padding: 15px;
+  background: #20294b;
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+button {
+  background: #806aff;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 18px;
+  font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<header>✨ Mouli AI</header>
+
+<div class="chat" id="chat">
+  <div class="message">
+    வணக்கம்! நான் Mouli AI ❤️
+    <br>
+    Hello! I am Mouli AI.
+    <br>
+    என்னிடம் எதையும் கேட்கலாம்!
+  </div>
+</div>
+
+<div class="input-area">
+  <input id="question" placeholder="கேள்வியை எழுதுங்கள்...">
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function sendMessage() {
+  let input = document.getElementById("question");
+  let chat = document.getElementById("chat");
+  let question = input.value.trim();
+
+  if (question === "") return;
+
+  let userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = question;
+  chat.appendChild(userMessage);
+
+  let reply = document.createElement("div");
+  reply.className = "message";
+  reply.textContent =
+    "உங்கள் கேள்வி கிடைத்தது! விரைவில் உங்களுக்கு பதில் சொல்லும் AI வசதியை இணைப்போம். ❤️";
+  chat.appendChild(reply);
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
