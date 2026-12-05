@@ -23,7 +23,7 @@ header {
   padding: 20px;
   text-align: center;
   font-size: 26px;
-  color: #a99aff;
+44114 1 17  color: #a99aff;
   font-weight: bold;
 }
 
@@ -98,25 +98,49 @@ button {
 </div>
 
 <script>
-function sendMessage() {
-  let input = document.getElementById("question");
-  let chat = document.getElementById("chat");
-  let question = input.value.trim();
+  
+async function sendMessage() {
+  const input = document.getElementById("question");
+  const chat = document.getElementById("chat");
+  const question = input.value.trim();
 
   if (question === "") return;
 
-  let userMessage = document.createElement("div");
+  const userMessage = document.createElement("div");
   userMessage.className = "message user";
   userMessage.textContent = question;
   chat.appendChild(userMessage);
 
-  let reply = document.createElement("div");
+  input.value = "";
+
+  const reply = document.createElement("div");
   reply.className = "message";
-  reply.textContent =
-    "உங்கள் கேள்வி கிடைத்தது! விரைவில் உங்களுக்கு பதில் சொல்லும் AI வசதியை இணைப்போம். ❤️";
+  reply.textContent = "Mouli AI பதில் யோசிக்கிறது... ❤️";
   chat.appendChild(reply);
 
-  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: question })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.reply || "AI பதில் கிடைக்கவில்லை");
+    }
+
+    reply.textContent = data.reply || "பதில் கிடைக்கவில்லை.";
+  } catch (error) {
+    reply.textContent = "மன்னிக்கவும்! மீண்டும் முயற்சி செய்யுங்கள்.";
+    console.error(error);
+  }
+
   chat.scrollTop = chat.scrollHeight;
 }
 </script>
